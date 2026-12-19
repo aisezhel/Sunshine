@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import configTabs from '../../src_assets/common/assets/web/configs/config_tabs.json'
 import DisplayDeviceOptions from '../../src_assets/common/assets/web/configs/tabs/audiovideo/DisplayDeviceOptions.vue'
 import Advanced from '../../src_assets/common/assets/web/configs/tabs/Advanced.vue'
+import NvidiaNvencEncoder from '../../src_assets/common/assets/web/configs/tabs/encoders/NvidiaNvencEncoder.vue'
 import General from '../../src_assets/common/assets/web/configs/tabs/General.vue'
 import Inputs from '../../src_assets/common/assets/web/configs/tabs/Inputs.vue'
 import Network from '../../src_assets/common/assets/web/configs/tabs/Network.vue'
@@ -26,6 +27,35 @@ const globalOptions = {
     Undo: true,
   },
 }
+
+describe('NVIDIA presentation settings', () => {
+  const key = 'nvenc_opengl_vulkan_on_dxgi'
+  const mountEncoder = (platform, value) => mount(NvidiaNvencEncoder, {
+    props: { platform, config: { ...configTabs.find(tab => tab.id === 'nv').options, [key]: value } },
+    global: globalOptions,
+  })
+
+  it.each([
+    ['enabled', 'enabled'],
+    ['yes', 'enabled'],
+    ['OFF', 'disabled'],
+    ['streaming', 'streaming'],
+  ])('preserves %s until the user changes the mode', async (value, expected) => {
+    const wrapper = mountEncoder('windows', value)
+    const select = wrapper.get('#' + key)
+    expect(select.element.tagName).toBe('SELECT')
+    expect(select.element.value).toBe(expected)
+    expect(wrapper.props('config')[key]).toBe(value)
+    await select.setValue('streaming')
+    expect(wrapper.props('config')[key]).toBe('streaming')
+    await select.setValue('disabled')
+    expect(wrapper.props('config')[key]).toBe('disabled')
+  })
+
+  it('hides the Windows driver setting on Linux', () => {
+    expect(mountEncoder('linux', 'enabled').find('#' + key).exists()).toBe(false)
+  })
+})
 
 describe('configuration accessibility', () => {
   it('gives every global prep command input an accessible label', () => {
