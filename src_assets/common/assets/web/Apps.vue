@@ -324,54 +324,58 @@
                 {{ $t('apps.env_vars_desc') }}
               </div>
               <table class="env-table">
-                <tr>
-                  <th scope="col">{{ $t('apps.env_var_name') }}</th>
-                  <th scope="col">{{ $t('apps.env_var_description') }}</th>
-                </tr>
-                <tr>
-                  <td style="font-family: monospace">SUNSHINE_APP_ID</td>
-                  <td>{{ $t('apps.env_app_id') }}</td>
-                </tr>
-                <tr>
-                  <td style="font-family: monospace">SUNSHINE_APP_NAME</td>
-                  <td>{{ $t('apps.env_app_name') }}</td>
-                </tr>
-                <tr>
-                  <td style="font-family: monospace">SUNSHINE_CLIENT_NAME</td>
-                  <td>{{ $t('apps.env_client_name') }}</td>
-                </tr>
-                <tr>
-                  <td style="font-family: monospace">SUNSHINE_CLIENT_WIDTH</td>
-                  <td>{{ $t('apps.env_client_width') }}</td>
-                </tr>
-                <tr>
-                  <td style="font-family: monospace">SUNSHINE_CLIENT_HEIGHT</td>
-                  <td>{{ $t('apps.env_client_height') }}</td>
-                </tr>
-                <tr>
-                  <td style="font-family: monospace">SUNSHINE_CLIENT_FPS</td>
-                  <td>{{ $t('apps.env_client_fps') }}</td>
-                </tr>
-                <tr>
-                  <td style="font-family: monospace">SUNSHINE_CLIENT_HDR</td>
-                  <td>{{ $t('apps.env_client_hdr') }}</td>
-                </tr>
-                <tr>
-                  <td style="font-family: monospace">SUNSHINE_CLIENT_GCMAP</td>
-                  <td>{{ $t('apps.env_client_gcmap') }}</td>
-                </tr>
-                <tr>
-                  <td style="font-family: monospace">SUNSHINE_CLIENT_HOST_AUDIO</td>
-                  <td>{{ $t('apps.env_client_host_audio') }}</td>
-                </tr>
-                <tr>
-                  <td style="font-family: monospace">SUNSHINE_CLIENT_ENABLE_SOPS</td>
-                  <td>{{ $t('apps.env_client_enable_sops') }}</td>
-                </tr>
-                <tr>
-                  <td style="font-family: monospace">SUNSHINE_CLIENT_AUDIO_CONFIGURATION</td>
-                  <td>{{ $t('apps.env_client_audio_config') }}</td>
-                </tr>
+                <thead>
+                  <tr>
+                    <th scope="col">{{ $t('apps.env_var_name') }}</th>
+                    <th scope="col">{{ $t('apps.env_var_description') }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="font-family: monospace">SUNSHINE_APP_ID</td>
+                    <td>{{ $t('apps.env_app_id') }}</td>
+                  </tr>
+                  <tr>
+                    <td style="font-family: monospace">SUNSHINE_APP_NAME</td>
+                    <td>{{ $t('apps.env_app_name') }}</td>
+                  </tr>
+                  <tr>
+                    <td style="font-family: monospace">SUNSHINE_CLIENT_NAME</td>
+                    <td>{{ $t('apps.env_client_name') }}</td>
+                  </tr>
+                  <tr>
+                    <td style="font-family: monospace">SUNSHINE_CLIENT_WIDTH</td>
+                    <td>{{ $t('apps.env_client_width') }}</td>
+                  </tr>
+                  <tr>
+                    <td style="font-family: monospace">SUNSHINE_CLIENT_HEIGHT</td>
+                    <td>{{ $t('apps.env_client_height') }}</td>
+                  </tr>
+                  <tr>
+                    <td style="font-family: monospace">SUNSHINE_CLIENT_FPS</td>
+                    <td>{{ $t('apps.env_client_fps') }}</td>
+                  </tr>
+                  <tr>
+                    <td style="font-family: monospace">SUNSHINE_CLIENT_HDR</td>
+                    <td>{{ $t('apps.env_client_hdr') }}</td>
+                  </tr>
+                  <tr>
+                    <td style="font-family: monospace">SUNSHINE_CLIENT_GCMAP</td>
+                    <td>{{ $t('apps.env_client_gcmap') }}</td>
+                  </tr>
+                  <tr>
+                    <td style="font-family: monospace">SUNSHINE_CLIENT_HOST_AUDIO</td>
+                    <td>{{ $t('apps.env_client_host_audio') }}</td>
+                  </tr>
+                  <tr>
+                    <td style="font-family: monospace">SUNSHINE_CLIENT_ENABLE_SOPS</td>
+                    <td>{{ $t('apps.env_client_enable_sops') }}</td>
+                  </tr>
+                  <tr>
+                    <td style="font-family: monospace">SUNSHINE_CLIENT_AUDIO_CONFIGURATION</td>
+                    <td>{{ $t('apps.env_client_audio_config') }}</td>
+                  </tr>
+                </tbody>
               </table>
               <div class="form-text" v-if="platform === 'windows'"><b>{{ $t('apps.env_qres_example') }}</b>
                 <pre>cmd /C &lt;{{ $t('apps.env_qres_path') }}&gt;\QRes.exe /X:%SUNSHINE_CLIENT_WIDTH% /Y:%SUNSHINE_CLIENT_HEIGHT% /R:%SUNSHINE_CLIENT_FPS%</pre>
